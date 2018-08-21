@@ -6,13 +6,47 @@ With this setup you will see changes to the Design System directly reflected in 
 
 ## Integration as a subfolder
 
-...common steps
+* Clone the Design System to a subfolder of your project and install it's dependencies
+```bash
+cd path/to/your/project
+git clone https://github.com/visualjerk/vue-cion-design-system.git design-system
+cd design-system && yarn install
+```
+
+* Add the Design System's dev command to your application's `package.json`:
+```
+"scripts": {
+  ...
+  "designsystem": "cd design-system && yarn dev",
+  ...
+},
+```
 
 From here on the next steps depend on the type of setup you use.
 
 ### Vue CLI
 
-...to be done
+* Create a `vue.config.js` with the following content. If you already got one, integrate the code in it.
+```js
+const path = require('path')
+
+module.exports = {
+  css: {
+    loaderOptions: {
+      sass: {
+        data: `@import "@@/styles/shared.scss";`
+      }
+    }
+  },
+  configureWebpack: {
+    resolve: {
+      alias: {
+        '@@': path.resolve(__dirname, './design-system/src/system')
+      }
+    }
+  }
+}
+```
 
 ### Webpack without Vue CLI
 
@@ -21,3 +55,11 @@ From here on the next steps depend on the type of setup you use.
 ### NUXT
 
 ...to be done
+
+## Developing
+
+* Start your application's dev server (ex. `yarn dev`)
+* Start the design system dev server / living styleguide
+```bash
+yarn designsystem
+```
