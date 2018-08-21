@@ -55,6 +55,21 @@ module.exports = {
 }
 ```
 
+* Add these lines to you `main.js`
+```js
+import Vue from "vue";
+
+...
+
+import System from "@@";
+import "@@/styles/main.scss";
+
+Vue.use(System);
+
+...
+```
+* Now you can use the design system's components and SCSS Variables in your application
+
 ### Webpack without Vue CLI
 
 ...to be done
