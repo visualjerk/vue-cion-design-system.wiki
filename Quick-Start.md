@@ -80,8 +80,8 @@ Vue.use(System);
 
 ## Developing
 
-* Start your application's dev server (ex. `yarn dev`)
 * Start the design system dev server / living styleguide
 ```bash
 yarn designsystem
 ```
+* Start your application's dev server (ex. `yarn dev`)
