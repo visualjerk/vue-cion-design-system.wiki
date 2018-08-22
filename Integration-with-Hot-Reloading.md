@@ -2,7 +2,7 @@ This setup is useful when you only have one application and want to integrate th
 
 You will see changes to the Design System directly reflected in your application and in the living styleguide.
 
-## Integration as a subfolder
+## Integration
 
 * Clone the Design System to a subfolder of your project and install it's dependencies
 ```bash
