@@ -74,7 +74,95 @@ Vue.use(System);
 
 ### NUXT
 
-...to be done
+* Create a new plugin `plugins/design-system.js` with following content:
+```js
+import Vue from 'vue'
+import DesignSystem from '@@'
+import '@@/styles/main.scss'
+
+Vue.use(DesignSystem)
+```
+
+* Install `nuxt-sass-resources-loader` and `vue-svg-loader`:
+```bash
+yarn add nuxt-sass-resources-loader vue-svg-loader --dev
+```
+
+* Add the following lines to `nuxt.config.js`:
+```js
+const path = require('path')
+
+...
+
+module.exports = {
+
+  ...
+
+  plugins: [
+
+    ...
+
+    { src: '~/plugins/design-system.js', ssr: true },
+
+    ...
+
+  ],
+
+  ...
+
+  modules: [
+
+    ...
+
+    ['nuxt-sass-resources-loader', path.resolve(__dirname, './styleguide/src/system/styles/shared.scss')]
+
+    ...
+
+  ],
+
+  ...
+
+  build: {
+
+    ...
+
+    extend(config, ctx) {
+
+      ...
+
+      config.resolve.alias['@@'] = path.resolve(__dirname, './styleguide/src/system')
+      config.module.rules.push({
+        resourceQuery: /blockType=docs/,
+        loader: require.resolve('./styleguide/src/loader/docs-loader.js')
+      })
+      const svgRule = config.module.rules.find(rule => rule.test.test('.svg'))
+      svgRule.test = /\.(png|jpe?g|gif|webp)$/
+      config.module.rules.push({
+        test: /\.svg$/,
+        loader: 'vue-svg-loader',
+        options: {
+          svgo: {
+            plugins: [
+              {
+                removeViewBox: false
+              },
+              {
+                removeDimensions: true
+              }
+            ]
+          }
+        }
+      })
+
+      ...
+
+    }
+  }
+  ...
+}
+```
+
+* Now you can use the design system's components and SCSS Variables in your application
 
 ## Developing
 
